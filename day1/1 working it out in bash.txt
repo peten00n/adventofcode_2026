@@ -1,0 +1,81 @@
+# this is just a list of numbers and you have to find the 3 most common numbers in the list
+# hmm..  sort | uniq -c is the easiest thing that comes to mind here.. 
+
+# test with the test input list , put a 'sort -nr' on the end to get the reversed sort of results
+
+testinput="57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76"
+
+echo "starting test.." 
+echo "$testinput" | sort -n | uniq -c | sort -nr 
+
+## output (could use a head -3 since you just want the top 3): 
+# 6 57
+# 5 43
+# 4 76
+# 3 78
+# 2 45
+# 1 55
+
+##  the actual test wants the product of the top 3 values
+## eg : 57 * 43 * 76 = 186276
+
+## bashfu - echo $((a*b*c)) 
+echo $((57*43*76))
+# output 186276
+
+## or bc (basic calculator!) - bc -e "a*b*c"
+bc -e "57 * 43 * 76"
+# output 186276
+
+## let's see which is easier to populate from variables! 
+
+## I had to faff around figuring out which combination of space or tab is in the 'uniq -c' output to get just the values column
+## probably could've sed 's/[leading spaces]//' to do that also, but awk is my friend
+## also storing the results into a bash array (the wrapping parenthiseseses) let's you pick out each value for the product calculation
+results=( $( echo "${testinput}"  | sort -n | uniq -c | sort -nr | head -3 | awk -F ' ' '{ print $2}' ) )
+
+## so now we ought to have an array of 3 items , the top 3 values: 
+echo "${results[*]}"
+# output from the test results:
+# 57 43 76
+
+## assign to 3 vars
+a=${results[0]}
+b=${results[1]}
+c=${results[2]}
+
+## try out the calcs: 
+bc -e "$a * $b * $c"
+# 186276 -- correct
+echo $(($a*$b*$c)) 
+# 186276 -- correct -- I'll take the bashfu because it's bashfu
+
+## all we need is a way to read in the list from the supplied file 'puzzle_input.txt'
+
+file_input=$( cat puzzle_input.txt)
+
+## ought to do it!  
+
+
+
+
+
