@@ -75,7 +75,9 @@ file_input=$( cat puzzle_input.txt)
 
 ## ought to do it!  
 
+## for task 2 we need the product of least common 3 values, so just un-reverse the sort: 
+results=( $( echo "${testinput}"  | sort -n | uniq -c | sort -n | head -3 | awk -F ' ' '{ print $2}' ) )
 
-
+## in the actual scripts we can add a flip arg for 'top' or 'bottom' to control the sort
 
 
