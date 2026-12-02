@@ -14,12 +14,9 @@ def choo_choo(input_string):
         seq_distance = seq.index(stop) - seq.index(station)
         if seq_distance > 0:
             add_distance=seq_distance
-            #print(f'adding {add_distance}- {station} to {stop}')
         if seq_distance <= 0:
             add_distance=(6+seq_distance)
-            #print(f'adding {add_distance} - {station} to {stop}')
         distance+=add_distance
-        #reset current position to new station
         station = stop
     print(f'total distance: {distance}')
 
